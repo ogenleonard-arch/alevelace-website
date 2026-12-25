@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A-Level Ace | Official Download</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#071426;color:white}
+header{padding:22px 7%;display:flex;align-items:center;gap:12px;background:#10233c}
+.logo{background:#ff9d35;color:#10233c;padding:12px;border-radius:12px;font-weight:bold}
+header h2{margin:0;font-size:21px}
+main{text-align:center;padding:75px 20px 55px}
+.tag{color:#ffad50;font-weight:bold;letter-spacing:2px}
+h1{font-size:42px;margin:20px 0}
+p{color:#bdcadd;line-height:1.7}
+.panel{max-width:440px;margin:35px auto;background:#122641;padding:30px;border-radius:20px;border:1px solid #29425f}
+.version{color:#ffad50;font-weight:bold;margin:15px}
+.download{display:block;background:#ff9d35;color:#10233c;padding:17px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:22px}
+.download:hover{background:#ffc078}
+.status{font-size:14px;color:#bdcadd}
+.features{max-width:750px;margin:20px auto 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;padding:0 20px}
+.feature{background:#122641;padding:22px;border-radius:14px}
+footer{text-align:center;padding:25px;color:#8fa4bd;border-top:1px solid #29425f}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">AA</div>
+<h2>A-LEVEL ACE</h2>
+</header>
+
+<main>
+<div class="tag">YOUR LEARNING COMPANION</div>
+<h1>Learn smarter.<br>Achieve more.</h1>
+<p>Get the official A-Level Ace Android app.<br>
+Learn, practise and take your studies further.</p>
+
+<div class="panel">
+<h2>Download A-Level Ace</h2>
+<div class="version" id="version">Checking latest version...</div>
+<p id="release">Get the latest Android application.</p>
+<a class="download" id="download" href="#" style="display:none">DOWNLOAD APK</a>
+<p class="status" id="status">Checking for the latest release...</p>
+</div>
+</main>
+
+<section class="features">
+<div class="feature">
+<h3>📚 Learn</h3>
+<p>Make your A-Level studies easier.</p>
+</div>
+<div class="feature">
+<h3>🎯 Practise</h3>
+<p>Build your knowledge and confidence.</p>
+</div>
+<div class="feature">
+<h3>🚀 Improve</h3>
+<p>Keep learning with updated app releases.</p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 A-Level Ace. All rights reserved.</p>
+<p>Official Android app download website.</p>
+</footer>
+
+<script>
+async function loadRelease(){
+try{
+const response=await fetch(
+'https://api.github.com/repos/ogenleonard-arch/alevelace-website/releases/latest'
+);
+if(!response.ok)throw new Error('No release yet');
+const data=await response.json();
+const apk=data.assets.find(a=>a.name.toLowerCase().endsWith('.apk'));
+document.getElementById('version').textContent=data.tag_name;
+document.getElementById('release').textContent=data.body||'Latest app update available.';
+if(apk){
+const button=document.getElementById('download');
+button.href=apk.browser_download_url;
+button.style.display='block';
+document.getElementById('status').textContent='Android APK ready to download.';
+}else{
+document.getElementById('status').textContent='No APK attached to the latest release yet.';
+}
+}catch(error){
+document.getElementById('version').textContent='Coming soon';
+document.getElementById('status').textContent='The first APK release will appear here.';
+}
+}
+loadRelease();
+</script>
+</body>
+</html>
