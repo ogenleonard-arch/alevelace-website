@@ -1,466 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#5426a8">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="A-Level Ace">
-  <link rel="apple-touch-icon" href="./icon-192.svg">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2223%22%20fill%3D%22%235426a8%22%20stroke%3D%22%23a86bff%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M24%2078%2046%2029h11l22%2049H65L52%2048%2039%2078Z%22%20fill%3D%22%23ffd43b%22%2F%3E%3Cpath%20d%3D%22m17%2034%2031-18%2032%209-31%2018Z%22%20fill%3D%22%23171323%22%20stroke%3D%22%23ffd43b%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22m48%2016%2032%209-31%204Z%22%20fill%3D%22%23ffd43b%22%2F%3E%3Cpath%20d%3D%22M24%2079q26%2011%2053-5%22%20fill%3D%22none%22%20stroke%3D%22%23fff4b0%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22m79%2039%203%207%208%201-6%205%202%208-7-4-7%204%202-8-6-5%208-1Z%22%20fill%3D%22%23ffd43b%22%2F%3E%3C%2Fsvg%3E">
-  <meta name="description" content="A-Level Ace helps students study smarter with useful learning resources and quick study tools.">
-  <title>A-Level Ace | Learn Smarter</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --purple: #7138d5;
-      --blue: #2878ee;
-      --orange: #ff922e;
-      --yellow: #ffd43b;
-      --ink: #171323;
-      --muted: #686477;
-      --paper: #f7f5fc;
-      --white: #fff;
-      --radius: 20px;
-      --shadow: 0 14px 40px rgba(23, 19, 35, .09);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
-    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--paper); color: var(--ink); }
-    a { color: inherit; }
-    .site-header {
-      position: sticky; top: 0; z-index: 10; display: flex; align-items: center;
-      justify-content: space-between; gap: 20px; padding: 16px max(6%, calc((100% - 1180px)/2));
-      background: rgba(23,19,35,.97); color: white; box-shadow: 0 4px 18px rgba(0,0,0,.12);
-    }
-    .brand { display: inline-flex; align-items: center; gap: 11px; color: white; text-decoration: none; white-space: nowrap; }
-    .brand-mark { width: 48px; height: 48px; flex: 0 0 48px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.22)); }
-    .logo { font-size: 23px; font-weight: 800; letter-spacing: -.7px; text-decoration: none; white-space: nowrap; }
-    .logo span { color: var(--yellow); }
-    .brand-tagline { display: block; margin-top: 2px; color: #d8c8ff; font-size: 11px; font-weight: 600; letter-spacing: .5px; }
-    .logo span { color: var(--yellow); }
-    nav { display: flex; align-items: center; gap: 24px; }
-    nav a { color: #f4f0ff; text-decoration: none; font-size: 14px; font-weight: 700; }
-    nav a:hover, nav a:focus-visible { color: var(--yellow); }
-    .hero {
-      overflow: hidden; position: relative; padding: 88px 6% 94px; text-align: center; color: white;
-      background: linear-gradient(125deg, #7138d5 0%, #5148df 48%, #2878ee 100%);
-    }
-    .hero:before, .hero:after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.14); border-radius: 50%; pointer-events: none; }
-    .hero:before { width: 330px; height: 330px; top: -210px; left: -90px; }
-    .hero:after { width: 440px; height: 440px; right: -170px; bottom: -310px; }
-    .hero-inner { position: relative; z-index: 1; max-width: 790px; margin: auto; }
-    .eyebrow { display: inline-block; padding: 8px 13px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
-    h1 { margin: 22px 0 16px; font-size: clamp(38px, 7vw, 66px); line-height: 1.04; letter-spacing: -2px; }
-    .hero p { max-width: 650px; margin: 0 auto; color: #f0ebff; font-size: 18px; line-height: 1.75; }
-    .button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 50px; padding: 14px 23px; border: 0; border-radius: 12px; background: var(--yellow); color: var(--ink); text-decoration: none; font-weight: 800; transition: transform .2s, background .2s; cursor: pointer; }
-    .button:hover { transform: translateY(-2px); background: #ffe16b; }
-    .hero .button { margin-top: 28px; }
-    .button.secondary { margin-left: 9px; border: 1px solid rgba(255,255,255,.45); background: transparent; color: white; }
-    .button.secondary:hover { background: rgba(255,255,255,.12); }
-    .install-website { margin: 12px 0 0 9px; border: 1px solid rgba(255,255,255,.55); background: rgba(255,255,255,.12); color: white; }
-    .install-website:hover { background: rgba(255,255,255,.22); }
-    .section { max-width: 1180px; margin: auto; padding: 76px 6%; text-align: center; }
-    .section-heading { max-width: 680px; margin: 0 auto 34px; }
-    .section-heading h2, .download-section h2 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 38px); letter-spacing: -.8px; }
-    .section-heading p { margin: 0; color: var(--muted); line-height: 1.7; }
-    .features { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; text-align: left; }
-    .feature { padding: 27px; border: 1px solid #eeeaf7; border-radius: var(--radius); background: white; box-shadow: var(--shadow); }
-    .feature-icon { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 18px; border-radius: 16px; background: #f0e9ff; font-size: 27px; }
-    .feature h3 { margin: 0 0 10px; color: var(--purple); font-size: 19px; }
-    .feature p { margin: 0; color: var(--muted); line-height: 1.7; font-size: 14px; }
-    .screenshots-section { max-width: none; background: white; }
-    .screenshots-inner { max-width: 1180px; margin: auto; padding: 0 6%; }
-    .screenshots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; align-items: start; }
-    .shot { margin: 0; padding: 14px; border: 1px solid #eeeaf7; border-radius: var(--radius); background: #fbfaff; }
-    .shot img { display: block; width: 100%; max-width: 350px; max-height: 620px; margin: auto; object-fit: contain; border-radius: 12px; }
-    .shot figcaption { padding: 13px 4px 2px; color: var(--muted); font-size: 14px; font-weight: 700; }
-    .updates { max-width: 760px; margin: auto; text-align: left; }
-    .update-card { padding: 25px; border: 1px solid #eeeaf7; border-radius: var(--radius); background: white; box-shadow: var(--shadow); }
-    .update-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
-    .version { color: var(--purple); font-weight: 800; }
-    .date { color: var(--muted); font-size: 13px; }
-    .update-card p { margin: 0; color: var(--muted); line-height: 1.7; white-space: pre-line; }
-    .update-card .release-link { display: inline-block; margin-top: 15px; color: var(--purple); font-weight: 800; text-decoration: none; }
-    .release-history { max-width: 760px; margin: 22px auto 0; text-align: left; }
-    .release-history h3 { margin: 0 0 12px; font-size: 18px; }
-    .history-list { display: grid; gap: 12px; }
-    .history-item { padding: 18px 20px; border: 1px solid #eeeaf7; border-radius: 15px; background: white; }
-    .history-item .update-top { margin-bottom: 7px; }
-    .history-item p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; white-space: pre-line; }
-    .history-item a { display: inline-block; margin-top: 10px; color: var(--purple); font-size: 13px; font-weight: 800; text-decoration: none; }
-    .history-empty { color: var(--muted); font-size: 14px; line-height: 1.6; }
-    .install-steps { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; max-width: 850px; margin: auto; text-align: left; }
-    .install-step { display: flex; align-items: flex-start; gap: 15px; padding: 22px; border: 1px solid #eeeaf7; border-radius: var(--radius); background: white; box-shadow: var(--shadow); }
-    .step-number { display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; border-radius: 12px; background: #f0e9ff; color: var(--purple); font-weight: 800; }
-    .install-step h3 { margin: 2px 0 8px; font-size: 16px; }
-    .install-step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
-    .install-note { max-width: 850px; margin: 22px auto 0; padding: 17px 20px; border-radius: 14px; background: #fff4d6; color: #594315; text-align: left; font-size: 14px; line-height: 1.65; }
-    .download-section { padding: 72px 6%; text-align: center; color: white; background: var(--ink); }
-    .download-inner { max-width: 720px; margin: auto; }
-    .download-section p { color: #c9c3d8; line-height: 1.7; }
-    .download-section .button { margin-top: 18px; min-width: 190px; }
-    .download-section .button[aria-disabled="true"] { opacity: .55; cursor: not-allowed; pointer-events: none; }
-    #status { min-height: 22px; margin-top: 17px; color: #d8d1e8; font-size: 13px; }
-    .support-section { padding: 64px 6%; text-align: center; background: #f0eaff; }
-    .support-inner { max-width: 720px; margin: auto; }
-    .support-section h2 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 36px); }
-    .support-section p { margin: 0 auto 22px; color: var(--muted); line-height: 1.7; }
-    .support-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 14px 22px; border-radius: 12px; background: #168b50; color: white; font-weight: 800; text-decoration: none; }
-    .support-button:hover { background: #117441; transform: translateY(-2px); }
-    .support-number { display: block; margin-top: 13px; color: var(--muted); font-size: 14px; }
-    .site-footer { padding: 25px 6%; text-align: center; color: #c9c3d8; background: #100d19; font-size: 13px; line-height: 1.7; }
-    .site-footer p { margin: 4px 0; }
-    a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-    @media (max-width: 720px) {
-      .site-header { padding: 14px 5%; flex-wrap: wrap; }
-      nav { width: 100%; justify-content: space-between; gap: 10px; }
-      nav a { font-size: 13px; }
-      .hero { padding: 70px 6% 76px; }
-      .hero p { font-size: 16px; }
-      .features { grid-template-columns: 1fr; }
-      .install-steps { grid-template-columns: 1fr; }
-      .section { padding-top: 58px; padding-bottom: 58px; }
-    }
-    @media (max-width: 480px) {
-      .logo { font-size: 21px; }
-      .brand-mark { width: 42px; height: 42px; flex-basis: 42px; }
-      nav a { font-size: 12px; }
-      .screenshots { grid-template-columns: 1fr; }
-      .button.secondary { margin: 10px 0 0; }
-      .install-website { margin: 10px 0 0; }
-      h1 { letter-spacing: -1.2px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *:before, *:after { transition-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101426">
+<meta name="description" content="A-Level Ace by Nova Labs — study smarter with A-Level learning resources and useful study tools.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="A-Level Ace">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.svg">
+<title>A-Level Ace — A Nova Labs Product</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1020;--panel:#151b30;--panel2:#1b2340;--ink:#f5f6ff;--muted:#aab2cc;--purple:#9575ff;--blue:#58b6ff;--gold:#ffd36a;--line:rgba(255,255,255,.1);--radius:22px;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}a{color:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(12,16,32,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brandmark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#9676ff,#426ce8);display:grid;place-items:center;box-shadow:0 8px 28px #7759ff55}.brandmark svg{width:25px;height:25px}.brand strong{display:block;font-size:17px;letter-spacing:.04em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;font-weight:700}.navlinks{display:flex;align-items:center;gap:24px}.navlinks a{font-size:13px;font-weight:650;text-decoration:none;color:#c8cee1}.navlinks a:hover{color:var(--gold)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:13px;padding:12px 18px;font-weight:800;text-decoration:none;transition:.2s;border:1px solid transparent}.nav-cta{background:#ffffff0d;border-color:var(--line);font-size:13px}.btn:hover,.nav-cta:hover{transform:translateY(-2px)}.btn-primary{background:linear-gradient(100deg,#ffd875,#ffbd57);color:#17182a;box-shadow:0 10px 30px #ffc85b30}.btn-ghost{border-color:#ffffff38;background:#ffffff0b;color:white}.menu-btn{display:none;background:none;color:white;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:20px}
+.hero{position:relative;overflow:hidden;padding:94px 0 88px;background:radial-gradient(ellipse at 78% 20%,#5543a944,transparent 36%),radial-gradient(ellipse at 8% 90%,#1c8bc733,transparent 38%),linear-gradient(135deg,#11172d,#101326 65%,#171633)}
+.hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid #b8a7ff20;border-radius:50%;right:-160px;top:-190px;box-shadow:0 0 0 42px #b8a7ff08,0 0 0 90px #b8a7ff05;pointer-events:none}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #a58bff55;background:#8d6aff17;color:#d5caff;border-radius:999px;padding:7px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}.dot{width:7px;height:7px;border-radius:50%;background:#83e2b5;box-shadow:0 0 12px #83e2b5}h1{font-size:clamp(44px,6vw,72px);line-height:1.02;letter-spacing:-.055em;margin:22px 0 18px}h1 span{background:linear-gradient(90deg,#c7b5ff,#75caff);background-clip:text;color:transparent}.hero p{font-size:17px;color:#b8c1d9;max-width:570px;margin:0}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.micro{margin-top:18px;color:#8f9ab7;font-size:12px}.preview{position:relative;max-width:440px;margin:auto}.preview-glow{position:absolute;inset:10% 5%;background:linear-gradient(135deg,#805bff88,#31b8ff66);filter:blur(65px);border-radius:50%}.preview-card{position:relative;background:linear-gradient(150deg,#202a49,#11182c);border:1px solid #ffffff25;border-radius:30px;padding:20px;box-shadow:0 30px 90px #0008;transform:rotate(2deg)}.preview-top{display:flex;align-items:center;gap:12px;padding:7px 4px 18px;border-bottom:1px solid var(--line)}.app-icon{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#8759f7,#313b9b);display:grid;place-items:center;font-size:24px;font-weight:900;color:#ffe18a}.preview-top b{display:block}.preview-top small{color:#9ca8c8}.mock-row{display:flex;align-items:center;gap:13px;padding:15px;margin-top:12px;background:#ffffff0a;border:1px solid #ffffff0d;border-radius:15px}.mock-icon{width:38px;height:38px;border-radius:12px;background:#8e71ff25;display:grid;place-items:center;font-size:19px}.mock-row b{font-size:13px}.mock-row small{display:block;color:#9ca8c8;font-size:11px}.float-tag{position:absolute;right:-15px;bottom:20px;background:#f7f4ff;color:#22213b;border-radius:13px;padding:10px 14px;font-size:12px;font-weight:850;box-shadow:0 12px 35px #0005}
+.trust{border-block:1px solid var(--line);background:#11172a}.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;padding:20px 0}.trust-item{display:flex;align-items:center;justify-content:center;gap:10px;color:#c7cde0;font-size:12px;font-weight:750}.trust-item span{font-size:18px}
+section.content{padding:84px 0}.section-head{max-width:680px;text-align:center;margin:0 auto 38px}.kicker{color:#a995ff;text-transform:uppercase;letter-spacing:.15em;font-size:11px;font-weight:850}.section-head h2{font-size:clamp(29px,4vw,43px);line-height:1.1;letter-spacing:-.04em;margin:10px 0 12px}.section-head p{color:var(--muted);margin:0}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{padding:26px;border:1px solid var(--line);background:linear-gradient(145deg,#171e34,#12182a);border-radius:var(--radius)}.feature-icon{width:48px;height:48px;border-radius:15px;background:#9273ff20;display:grid;place-items:center;font-size:23px;margin-bottom:18px}.feature h3{margin:0 0 8px;font-size:17px}.feature p{margin:0;color:var(--muted);font-size:14px}
+.about{background:linear-gradient(120deg,#171d35,#11182a);border-block:1px solid var(--line)}.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:center}.nova-symbol{width:100%;min-height:250px;border-radius:26px;background:radial-gradient(circle at 50% 50%,#7558e966,transparent 40%),linear-gradient(145deg,#202b4c,#11172b);border:1px solid var(--line);display:grid;place-items:center}.nova-symbol svg{width:120px;height:120px;filter:drop-shadow(0 0 28px #9b7bff80)}.about h2{font-size:clamp(29px,4vw,42px);line-height:1.12;margin:12px 0}.about p{color:var(--muted)}.about strong{color:#e4dcff}
+.shots{background:#101629}.screenshots{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}.shot{margin:0;padding:13px;background:#171e34;border:1px solid var(--line);border-radius:20px}.shot img{display:block;width:100%;max-width:390px;max-height:560px;object-fit:contain;margin:auto;border-radius:12px}.shot figcaption{text-align:center;color:#b9c2d9;font-size:13px;font-weight:700;padding:13px 0 3px}
+.updates{max-width:780px;margin:auto}.update-card{padding:25px;border:1px solid var(--line);background:#171e34;border-radius:20px}.update-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.version{color:#c3b3ff;font-weight:850}.date{color:#9da8c3;font-size:12px}.update-card p{white-space:pre-line;color:#c1c9dc;margin:0;font-size:14px}.release-link{display:inline-block;margin-top:15px;color:#b9a6ff;font-weight:800;text-decoration:none}.release-history{max-width:780px;margin:20px auto 0}.release-history h3{font-size:16px}.history-list{display:grid;gap:12px}.history-item{padding:17px;border:1px solid var(--line);border-radius:15px;background:#141b2e}.history-item p,.history-empty{color:var(--muted);font-size:13px}.history-item a{display:inline-block;margin-top:9px;color:#b9a6ff;font-weight:750;font-size:12px;text-decoration:none}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:900px;margin:auto}.step{display:flex;gap:14px;padding:21px;background:#151c30;border:1px solid var(--line);border-radius:18px}.num{flex:0 0 36px;width:36px;height:36px;border-radius:12px;background:#9273ff22;color:#c6b7ff;display:grid;place-items:center;font-weight:900}.step h3{font-size:15px;margin:2px 0 6px}.step p{font-size:13px;color:var(--muted);margin:0}.note{max-width:900px;margin:18px auto 0;padding:16px 19px;background:#332a1c;border:1px solid #80643a66;color:#ead7b4;border-radius:14px;font-size:13px}
+.download{padding:72px 0;text-align:center;background:radial-gradient(ellipse at 50% 0,#7254d955,transparent 55%),#171d34;border-block:1px solid var(--line)}.download h2{font-size:clamp(29px,4vw,42px);margin:0 0 10px}.download p{color:var(--muted);margin:0}.download .btn{margin-top:22px;min-width:190px}#status{min-height:22px;color:#aeb8d1;font-size:12px;margin-top:14px}
+.support{text-align:center;background:#11172a;padding:70px 0}.support p{max-width:600px;margin:0 auto 22px;color:var(--muted)}.whatsapp{background:#168b61;color:white}.support-number{display:block;margin-top:12px;color:#aab2cc;font-size:13px}
+footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;background:#090d19;color:#8e99b4;font-size:12px}footer b{color:#c7b8ff}footer p{margin:4px}
+@media(max-width:800px){.navlinks{display:none;position:absolute;left:0;right:0;top:76px;padding:18px 22px 22px;background:#101629;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}.hero{padding:68px 0}.hero-grid{grid-template-columns:1fr;gap:42px}.hero-copy{text-align:center}.hero-copy p{margin:auto}.actions{justify-content:center}.preview{width:min(90%,420px)}.trust-grid{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr;gap:28px}.nova-symbol{min-height:190px}.nova-symbol svg{width:90px}.content{padding:65px 0!important}}
+@media(max-width:560px){.wrap{width:min(var(--max),calc(100% - 30px))}.brand strong{font-size:15px}.brand small{font-size:9px}.features,.screenshots,.steps{grid-template-columns:1fr}.trust-item{justify-content:flex-start;font-size:11px}.hero p{font-size:15px}.preview-card{padding:14px}.float-tag{right:-8px}.actions .btn{width:100%}.section-head{margin-bottom:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="A-Level Ace home"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="aceBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#873cff"/><stop offset="1" stop-color="#35106f"/></linearGradient><linearGradient id="aceGold" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#fff17a"/><stop offset="1" stop-color="#ffbd00"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" rx="23" fill="url(#aceBg)" stroke="#a86bff" stroke-width="2.5"/><path d="M24 76 L46 29 L57 29 L79 76 L65 76 L52 47 L39 76 Z" fill="url(#aceGold)" stroke="#ffe36b" stroke-width="1.5" stroke-linejoin="round"/><path d="M17 34 L48 16 L80 25 L49 43 Z" fill="#171323" stroke="#ffd43b" stroke-width="2" stroke-linejoin="round"/><path d="M48 16 L80 25 L49 29 Z" fill="#ffd43b"/><path d="M24 77 Q50 88 77 72" fill="none" stroke="#fff4b0" stroke-width="4" stroke-linecap="round"/><path d="M79 39 L82 46 L90 47 L84 52 L86 60 L79 56 L72 60 L74 52 L68 47 L76 46 Z" fill="#ffd43b"/><path d="M24 34 L24 48" stroke="#ffd43b" stroke-width="2"/><circle cx="24" cy="51" r="3" fill="#ffd43b"/></svg><span><span class="logo">A-Level <span>Ace</span></span><span class="brand-tagline">LEARN • PRACTICE • EXCEL</span></span></a>
-    <nav aria-label="Main navigation">
-      <a href="#features">Features</a>
-      <a href="#screenshots">App preview</a>
-      <a href="#updates">What's new</a>
-      <a href="#install">How to install</a>
-      <a href="#download">Download</a>
-        <a href="#support">Support</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-inner">
-        <span class="eyebrow">Your learning companion</span>
-        <h1>Study smarter.<br>Achieve more.</h1>
-        <p>A-Level Ace brings useful learning resources and quick study tools together to support your A-Level journey.</p>
-        <a class="button" href="#download">Get the Android app <span aria-hidden="true">↓</span></a>
-        <a class="button secondary" href="#features">Explore features</a>
-        <button class="button install-website" id="installWebsiteBtn" type="button" hidden>Install website</button>
-      </div>
-    </section>
-
-    <section class="section" id="features">
-      <div class="section-heading">
-        <h2>Everything to support your studies</h2>
-        <p>Simple, helpful tools designed to make your learning journey easier and more productive.</p>
-      </div>
-      <div class="features">
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true">📚</div>
-          <h3>Learning resources</h3>
-          <p>Find useful study materials to support your subjects and revision.</p>
-        </article>
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true">⚡</div>
-          <h3>Quick tools</h3>
-          <p>Reach handy study tools quickly and spend more time learning.</p>
-        </article>
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true">🎯</div>
-          <h3>Focused learning</h3>
-          <p>Keep your study activities organised and work towards your academic goals.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="screenshots-section" id="screenshots">
-      <div class="section">
-        <div class="section-heading">
-          <h2>Take a look inside</h2>
-          <p>Preview the A-Level Ace app before installing it.</p>
-        </div>
-        <div class="screenshots">
-          <figure class="shot">
-            <img src="app-home.jpg" alt="A-Level Ace app home screen" loading="lazy">
-            <figcaption>Your A-Level Ace home screen</figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="quick-tools.jpg" alt="A-Level Ace quick tools screen" loading="lazy">
-            <figcaption>Quick tools for your studies</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="updates">
-      <div class="section-heading">
-        <h2>Latest updates</h2>
-        <p>See the latest app version and the improvements included in the release.</p>
-      </div>
-      <div class="updates" id="releaseInfo" aria-live="polite">
-        <article class="update-card"><p>Loading the latest update information…</p></article>
-      </div>
-      <div class="release-history" id="releaseHistory" aria-live="polite">
-        <h3>Previous versions</h3>
-        <p class="history-empty">Loading release history…</p>
-      </div>
-    </section>
-
-    <section class="section install-section" id="install">
-      <div class="section-heading">
-        <h2>How to install A-Level Ace</h2>
-        <p>Follow these simple steps to get the app on your Android phone.</p>
-      </div>
-      <div class="install-steps">
-        <article class="install-step">
-          <span class="step-number">1</span>
-          <div><h3>Download the latest APK</h3><p>Tap the Download APK button below and wait for the download to finish.</p></div>
-        </article>
-        <article class="install-step">
-          <span class="step-number">2</span>
-          <div><h3>Open the downloaded file</h3><p>Find the APK in your phone's Downloads folder or tap the download notification.</p></div>
-        </article>
-        <article class="install-step">
-          <span class="step-number">3</span>
-          <div><h3>Allow installation if asked</h3><p>Android may ask you to allow your browser or file manager to install apps. Enable this permission only for the app you used to open the APK, then continue.</p></div>
-        </article>
-        <article class="install-step">
-          <span class="step-number">4</span>
-          <div><h3>Install and open</h3><p>Tap Install, wait for it to finish, then open A-Level Ace.</p></div>
-        </article>
-      </div>
-      <p class="install-note"><strong>Updating:</strong> Download the newer APK and install it over your existing app. Keep the app installed while updating. If Android says the update is incompatible, contact the app developer before uninstalling, because uninstalling may remove app data.</p>
-    </section>
-
-    <section class="download-section" id="download">
-      <div class="download-inner">
-        <h2>Ready to study smarter?</h2>
-        <p>Get the latest A-Level Ace Android APK and start exploring the app.</p>
-        <a id="downloadBtn" class="button" href="#" aria-disabled="true">Preparing download…</a>
-        <div id="status" role="status" aria-live="polite">Checking for the latest version…</div>
-      </div>
-    </section>
-  </main>
-
-    <section class="support-section" id="support">
-      <div class="support-inner">
-        <h2>Need help with A-Level Ace?</h2>
-        <p>Have a question, need help installing an update, or experiencing a problem? Contact our customer support team on WhatsApp.</p>
-        <a class="support-button" href="https://wa.me/256778959276" target="_blank" rel="noopener noreferrer" aria-label="Chat with A-Level Ace customer support on WhatsApp">Chat with us on WhatsApp</a>
-        <span class="support-number">WhatsApp support: 0778959276</span>
-      </div>
-    </section>
-
-  <footer class="site-footer">
-    <p>© <span id="year">2026</span> A-Level Ace. All rights reserved.</p>
-    <p>Learn smarter. Achieve more.</p>
-  </footer>
-
-  <script>
-    // Keep this repository setting aligned with the repository that hosts your APK releases.
-    const repo = "ogenleonard-arch/alevelace-website";
-    const releaseApi = `https://api.github.com/repos/${repo}/releases/latest`;
-    const releasesApi = `https://api.github.com/repos/${repo}/releases?per_page=10`;
-
-    const statusEl = document.getElementById("status");
-    const downloadBtn = document.getElementById("downloadBtn");
-    const releaseInfo = document.getElementById("releaseInfo");
-    const releaseHistory = document.getElementById("releaseHistory");
-
-    function showReleaseMessage(message) {
-      releaseInfo.replaceChildren();
-      const card = document.createElement("article");
-      card.className = "update-card";
-      const paragraph = document.createElement("p");
-      paragraph.textContent = message;
-      card.appendChild(paragraph);
-      releaseInfo.appendChild(card);
-    }
-
-    async function loadLatestRelease() {
-      try {
-        const response = await fetch(releaseApi, {
-          headers: { "Accept": "application/vnd.github+json" }
-        });
-        if (!response.ok) throw new Error("GitHub could not find the latest release.");
-
-        const release = await response.json();
-        const apk = (release.assets || []).find(asset =>
-          typeof asset.name === "string" && asset.name.toLowerCase().endsWith(".apk")
-        );
-        if (!apk) throw new Error("The latest release does not contain an APK file.");
-
-        downloadBtn.href = apk.browser_download_url;
-        downloadBtn.setAttribute("download", apk.name);
-        downloadBtn.removeAttribute("aria-disabled");
-        downloadBtn.textContent = "Download APK";
-        statusEl.textContent = `Latest version: ${release.tag_name || "Available"} · ${apk.name}`;
-
-        releaseInfo.replaceChildren();
-        const card = document.createElement("article");
-        card.className = "update-card";
-
-        const top = document.createElement("div");
-        top.className = "update-top";
-        const version = document.createElement("span");
-        version.className = "version";
-        version.textContent = release.name || release.tag_name || "Latest release";
-        top.appendChild(version);
-
-        if (release.published_at) {
-          const date = document.createElement("span");
-          date.className = "date";
-          date.textContent = new Date(release.published_at).toLocaleDateString(undefined, {
-            year: "numeric", month: "long", day: "numeric"
-          });
-          top.appendChild(date);
-        }
-
-        const notes = document.createElement("p");
-        notes.textContent = (release.body || "").trim() || "The latest version is ready to download.";
-        card.append(top, notes);
-
-        if (release.html_url) {
-          const link = document.createElement("a");
-          link.className = "release-link";
-          link.href = release.html_url;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = "View release details";
-          card.appendChild(link);
-        }
-        releaseInfo.appendChild(card);
-
-        // Release history is optional: it must never disable the latest APK download.
-        try {
-          // Load up to ten published releases so visitors can review older versions.
-          const historyResponse = await fetch(releasesApi, {
-            headers: { "Accept": "application/vnd.github+json" }
-          });
-          if (!historyResponse.ok) throw new Error("Release history could not be loaded.");
-          const releases = await historyResponse.json();
-          releaseHistory.replaceChildren();
-          const historyHeading = document.createElement("h3");
-          historyHeading.textContent = "Previous versions";
-          releaseHistory.appendChild(historyHeading);
-          const historyList = document.createElement("div");
-          historyList.className = "history-list";
-          const previousReleases = releases.filter(item => !item.draft && item.id !== release.id);
-          if (previousReleases.length === 0) {
-            const empty = document.createElement("p");
-            empty.className = "history-empty";
-            empty.textContent = "This is the first published version. Previous releases will appear here when they are available.";
-            historyList.appendChild(empty);
-          } else {
-            previousReleases.forEach(item => {
-              const historyCard = document.createElement("article");
-              historyCard.className = "history-item";
-              const historyTop = document.createElement("div");
-              historyTop.className = "update-top";
-              const historyVersion = document.createElement("span");
-              historyVersion.className = "version";
-              historyVersion.textContent = item.name || item.tag_name || "Previous release";
-              historyTop.appendChild(historyVersion);
-              if (item.published_at) {
-                const historyDate = document.createElement("span");
-                historyDate.className = "date";
-                historyDate.textContent = new Date(item.published_at).toLocaleDateString(undefined, {
-                  year: "numeric", month: "long", day: "numeric"
-                });
-                historyTop.appendChild(historyDate);
-              }
-              const historyNotes = document.createElement("p");
-              historyNotes.textContent = (item.body || "").trim() || "No release notes were provided.";
-              historyCard.append(historyTop, historyNotes);
-              if (item.html_url) {
-                const historyLink = document.createElement("a");
-                historyLink.href = item.html_url;
-                historyLink.target = "_blank";
-                historyLink.rel = "noopener noreferrer";
-                historyLink.textContent = "View this release";
-                historyCard.appendChild(historyLink);
-              }
-              historyList.appendChild(historyCard);
-            });
-          }
-          releaseHistory.appendChild(historyList);
-          const allReleasesLink = document.createElement("a");
-          allReleasesLink.className = "release-link";
-          allReleasesLink.href = `https://github.com/${repo}/releases`;
-          allReleasesLink.target = "_blank";
-          allReleasesLink.rel = "noopener noreferrer";
-          allReleasesLink.textContent = "View all releases on GitHub";
-          releaseHistory.appendChild(allReleasesLink);
-        } catch (historyError) {
-          releaseHistory.replaceChildren();
-          const historyErrorMessage = document.createElement("p");
-          historyErrorMessage.className = "history-empty";
-          historyErrorMessage.textContent = "Release history is temporarily unavailable. The latest APK is still ready to download.";
-          releaseHistory.appendChild(historyErrorMessage);
-          console.error("A-Level Ace release history error:", historyError);
-        }
-      } catch (error) {
-        statusEl.textContent = "The latest APK could not be loaded. Please try again later.";
-        downloadBtn.textContent = "Download unavailable";
-        downloadBtn.setAttribute("aria-disabled", "true");
-        downloadBtn.removeAttribute("href");
-        showReleaseMessage("Update information is temporarily unavailable. Please check back later.");
-        releaseHistory.replaceChildren();
-        const historyError = document.createElement("p");
-        historyError.className = "history-empty";
-        historyError.textContent = "Release history is temporarily unavailable. Please check back later.";
-        releaseHistory.appendChild(historyError);
-        console.error("A-Level Ace release loading error:", error);
-      }
-    }
-
-    // Make the website installable on supported Android browsers.
-    let deferredInstallPrompt = null;
-    const installWebsiteBtn = document.getElementById("installWebsiteBtn");
-
-    window.addEventListener("beforeinstallprompt", event => {
-      event.preventDefault();
-      deferredInstallPrompt = event;
-      installWebsiteBtn.hidden = false;
-    });
-
-    installWebsiteBtn.addEventListener("click", async () => {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      installWebsiteBtn.hidden = true;
-    });
-
-    window.addEventListener("appinstalled", () => {
-      installWebsiteBtn.hidden = true;
-      deferredInstallPrompt = null;
-    });
-
-    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js", { scope: "./" })
-          .catch(error => console.error("A-Level Ace offline support could not be enabled:", error));
-      });
-    }
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-    loadLatestRelease();
-  </script>
-</body>
-</html>
+<header><div class="wrap nav">
+<a class="brand" href="#home" aria-label="Nova Labs home"><span class="brandmark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 2.8 23.9 15l12.3 5-12.3 4.1L20 36.3l-4-12.2L3.7 20l12.3-5L20 2.8Z" stroke="white" stroke-width="2.4" stroke-linejoin="round"/><circle cx="20" cy="20" r="4" fill="#ffdb79"/></svg></span><span><strong>NOVA LABS</strong><small>INNOVATION · TECHNOLOGY</small></span></a>
+<nav class="navlinks" id="navlinks"><a href="#features">Features</a><a href="#about">About</a><a href="#preview">App preview</a><a href="#updates">What's new</a><a href="#install">Install</a><a href="#support">Support</a></nav>
+<a class="nav-cta" href="#download">Get A-Level Ace ↗</a><button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="eyebrow"><i class="dot"></i> A NOVA LABS PRODUCT</span><h1>Meet <span>A-Level Ace.</span><br>Learn without limits.</h1><p>Your learning companion for smarter revision. Explore study resources, useful tools and a simpler way to stay focused on your A-Level goals.</p><div class="actions"><a class="btn btn-primary" href="#download">↓ &nbsp; Download the app</a><a class="btn btn-ghost" href="#features">Explore the features</a></div><div class="micro">Built to make learning more accessible, wherever you study.</div></div>
+<div class="preview" aria-label="Illustrative preview of the A-Level Ace app"><div class="preview-glow"></div><div class="preview-card"><div class="preview-top"><div class="app-icon">A</div><div><b>A-Level Ace</b><small>Your study companion</small></div></div><div class="mock-row"><div class="mock-icon">📚</div><div><b>Study resources</b><small>Keep your learning materials close</small></div></div><div class="mock-row"><div class="mock-icon">✍️</div><div><b>Practice & revise</b><small>Build confidence step by step</small></div></div><div class="mock-row"><div class="mock-icon">🎯</div><div><b>Stay on track</b><small>Make every study session count</small></div></div></div><div class="float-tag">✦ &nbsp; Learn · Practice · Excel</div></div>
+</div></section>
+<div class="trust"><div class="wrap trust-grid"><div class="trust-item"><span>📱</span> Made for Android</div><div class="trust-item"><span>📚</span> Learning resources</div><div class="trust-item"><span>⚡</span> Handy study tools</div><div class="trust-item"><span>🌍</span> Learn wherever you are</div></div></div>
+<section class="content" id="features"><div class="wrap"><div class="section-head"><span class="kicker">Why A-Level Ace</span><h2>Your studies, more organised.</h2><p>Everything is designed around helping you spend less time searching and more time learning.</p></div><div class="features">
+<article class="feature"><div class="feature-icon">📖</div><h3>Learning resources</h3><p>Access useful study materials to support your subjects and revision routine.</p></article>
+<article class="feature"><div class="feature-icon">⚡</div><h3>Quick study tools</h3><p>Get to helpful learning tools quickly, with a straightforward experience.</p></article>
+<article class="feature"><div class="feature-icon">🎯</div><h3>Focused learning</h3><p>Keep your study activities organised and work towards your academic goals.</p></article>
+</div></div></section>
+<section class="content about" id="about"><div class="wrap about-grid"><div class="nova-symbol" aria-label="Nova Labs star symbol"><svg viewBox="0 0 120 120" fill="none"><path d="M60 5 72 46l41 14-41 13-12 42-13-42L6 60l41-14L60 5Z" stroke="#d9ceff" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="60" r="12" fill="#ffd875"/><circle cx="60" cy="60" r="28" stroke="#8e7aff" stroke-width="2" stroke-dasharray="4 6"/></svg></div><div><span class="kicker">The team behind the product</span><h2>Curious minds.<br>Useful technology.</h2><p><strong>Nova Labs</strong> is the technology brand behind A-Level Ace. We believe useful technology should feel simple, thoughtful and accessible.</p><p>A-Level Ace is one step in that direction: a learning companion created to help students study with greater confidence.</p></div></div></section>
+<section class="content shots" id="preview"><div class="wrap"><div class="section-head"><span class="kicker">A closer look</span><h2>Take a look inside.</h2><p>See the A-Level Ace experience before you install it.</p></div><div class="screenshots"><figure class="shot"><img src="app-home.jpg" alt="A-Level Ace app home screen" loading="lazy"><figcaption>Your A-Level Ace home screen</figcaption></figure><figure class="shot"><img src="quick-tools.jpg" alt="A-Level Ace quick tools screen" loading="lazy"><figcaption>Quick tools for your studies</figcaption></figure></div></div></section>
+<section class="content" id="updates"><div class="wrap"><div class="section-head"><span class="kicker">Stay up to date</span><h2>Latest app updates.</h2><p>Check the latest version and see what's changed before installing.</p></div><div class="updates" id="releaseInfo" aria-live="polite"><article class="update-card"><p>Loading the latest update information…</p></article></div><div class="release-history" id="releaseHistory" aria-live="polite"><h3>Previous versions</h3><p class="history-empty">Loading release history…</p></div></div></section>
+<section class="content" id="install"><div class="wrap"><div class="section-head"><span class="kicker">Getting started</span><h2>Install in a few steps.</h2><p>Follow these instructions to install A-Level Ace on your Android phone.</p></div><div class="steps">
+<article class="step"><span class="num">1</span><div><h3>Download the APK</h3><p>Tap the download button below and wait for the file to finish downloading.</p></div></article>
+<article class="step"><span class="num">2</span><div><h3>Open the downloaded file</h3><p>Find the APK in your Downloads folder or open it from the download notification.</p></div></article>
+<article class="step"><span class="num">3</span><div><h3>Allow installation if prompted</h3><p>If Android asks, allow your browser or file manager to install this app, then continue.</p></div></article>
+<article class="step"><span class="num">4</span><div><h3>Install and start learning</h3><p>Tap Install, wait for setup to finish, then open A-Level Ace.</p></div></article>
+</div><div class="note"><b>Updating the app:</b> Install a newer APK over your existing version. Avoid uninstalling first, as that may remove locally stored app data. If Android reports that the update is incompatible, contact support before taking further action.</div></div></section>
+<section class="download" id="download"><div class="wrap"><span class="kicker">Your next step</span><h2>Ready to study smarter?</h2><p>Get the latest A-Level Ace Android release and continue your learning journey.</p><a id="downloadBtn" class="btn btn-primary" href="#" aria-disabled="true">Preparing download…</a><div id="status" role="status" aria-live="polite">Checking for the latest version…</div></div></section>
+<section class="support" id="support"><div class="wrap"><span class="kicker">We're here to help</span><h2>Need a hand?</h2><p>Questions about installation, updates or using A-Level Ace? Reach our customer support team on WhatsApp.</p><a class="btn whatsapp" href="https://wa.me/256778959276" target="_blank" rel="noopener noreferrer">☏ &nbsp; Chat on WhatsApp</a><span class="support-number">0778959276</span></div></section>
+</main>
+<footer><div class="wrap"><p>© <span id="year">2026</span> A-Level Ace. All rights reserved.</p><p>Designed and developed by <b>Nova Labs</b>.</p></div></footer>
+<script>
+const repo="ogenleonard-arch/alevelace-website";
+const releaseApi=`https://api.github.com/repos/${repo}/releases/latest`;
+const releasesApi=`https://api.github.com/repos/${repo}/releases?per_page=10`;
+const statusEl=document.getElementById("status"),downloadBtn=document.getElementById("downloadBtn"),releaseInfo=document.getElementById("releaseInfo"),releaseHistory=document.getElementById("releaseHistory");
+function showReleaseMessage(message){releaseInfo.replaceChildren();const card=document.createElement("article");card.className="update-card";const p=document.createElement("p");p.textContent=message;card.appendChild(p);releaseInfo.appendChild(card)}
+async function loadLatestRelease(){try{
+const response=await fetch(releaseApi,{headers:{"Accept":"application/vnd.github+json"}});if(!response.ok)throw new Error("Latest release unavailable");const release=await response.json();
+const apk=(release.assets||[]).find(asset=>typeof asset.name==="string"&&asset.name.toLowerCase().endsWith(".apk"));if(!apk)throw new Error("No APK attached to the latest release");
+downloadBtn.href=apk.browser_download_url;downloadBtn.setAttribute("download",apk.name);downloadBtn.removeAttribute("aria-disabled");downloadBtn.textContent="↓  Download APK";statusEl.textContent=`Latest version: ${release.tag_name||"Available"} · ${apk.name}`;
+releaseInfo.replaceChildren();const card=document.createElement("article");card.className="update-card";const top=document.createElement("div");top.className="update-top";const version=document.createElement("span");version.className="version";version.textContent=release.name||release.tag_name||"Latest release";top.appendChild(version);
+if(release.published_at){const date=document.createElement("span");date.className="date";date.textContent=new Date(release.published_at).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});top.appendChild(date)}
+const notes=document.createElement("p");notes.textContent=(release.body||"").trim()||"The latest version is ready to download.";card.append(top,notes);if(release.html_url){const link=document.createElement("a");link.className="release-link";link.href=release.html_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="View release details";card.appendChild(link)}releaseInfo.appendChild(card);
+try{const historyResponse=await fetch(releasesApi,{headers:{"Accept":"application/vnd.github+json"}});if(!historyResponse.ok)throw new Error("History unavailable");const releases=await historyResponse.json();releaseHistory.replaceChildren();const heading=document.createElement("h3");heading.textContent="Previous versions";releaseHistory.appendChild(heading);const list=document.createElement("div");list.className="history-list";const previous=releases.filter(item=>!item.draft&&item.id!==release.id);
+if(!previous.length){const empty=document.createElement("p");empty.className="history-empty";empty.textContent="This is the first published version. Previous releases will appear here when available.";list.appendChild(empty)}else previous.forEach(item=>{const box=document.createElement("article");box.className="history-item";const row=document.createElement("div");row.className="update-top";const label=document.createElement("span");label.className="version";label.textContent=item.name||item.tag_name||"Previous release";row.appendChild(label);if(item.published_at){const d=document.createElement("span");d.className="date";d.textContent=new Date(item.published_at).toLocaleDateString();row.appendChild(d)}const p=document.createElement("p");p.textContent=(item.body||"").trim()||"No release notes were provided.";box.append(row,p);if(item.html_url){const a=document.createElement("a");a.href=item.html_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="View this release";box.appendChild(a)}list.appendChild(box)});releaseHistory.appendChild(list);const all=document.createElement("a");all.className="release-link";all.href=`https://github.com/${repo}/releases`;all.target="_blank";all.rel="noopener noreferrer";all.textContent="View all releases on GitHub";releaseHistory.appendChild(all)
+}catch(e){releaseHistory.replaceChildren();const p=document.createElement("p");p.className="history-empty";p.textContent="Release history is temporarily unavailable. The latest APK is still ready to download.";releaseHistory.appendChild(p);console.error(e)}
+}catch(error){statusEl.textContent="The latest APK could not be loaded. Please try again later.";downloadBtn.textContent="Download unavailable";downloadBtn.setAttribute("aria-disabled","true");downloadBtn.removeAttribute("href");showReleaseMessage("Update information is temporarily unavailable. Please check back later.");releaseHistory.replaceChildren();const p=document.createElement("p");p.className="history-empty";p.textContent="Release history is temporarily unavailable.";releaseHistory.appendChild(p);console.error("Release loading error:",error)}}
+const menuBtn=document.getElementById("menuBtn"),navlinks=document.getElementById("navlinks");menuBtn.addEventListener("click",()=>{const open=navlinks.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open));menuBtn.setAttribute("aria-label",open?"Close navigation":"Open navigation")});navlinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navlinks.classList.remove("open");menuBtn.setAttribute("aria-expanded","false")}));
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(e=>console.error("Offline support unavailable:",e)));
+document.getElementById("year").textContent=new Date().getFullYear();loadLatestRelease();
+</script>
+</body></html>
