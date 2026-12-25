@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#171323">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2223%22%20fill%3D%22%235426a8%22%20stroke%3D%22%23a86bff%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M24%2078%2046%2029h11l22%2049H65L52%2048%2039%2078Z%22%20fill%3D%22%23ffd43b%22%2F%3E%3Cpath%20d%3D%22m17%2034%2031-18%2032%209-31%2018Z%22%20fill%3D%22%23171323%22%20stroke%3D%22%23ffd43b%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22m48%2016%2032%209-31%204Z%22%20fill%3D%22%23ffd43b%22%2F%3E%3Cpath%20d%3D%22M24%2079q26%2011%2053-5%22%20fill%3D%22none%22%20stroke%3D%22%23fff4b0%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22m79%2039%203%207%208%201-6%205%202%208-7-4-7%204%202-8-6-5%208-1Z%22%20fill%3D%22%23ffd43b%22%2F%3E%3C%2Fsvg%3E">
   <meta name="description" content="A-Level Ace helps students study smarter with useful learning resources and quick study tools.">
   <title>A-Level Ace | Learn Smarter</title>
   <style>
@@ -336,64 +337,74 @@
         }
         releaseInfo.appendChild(card);
 
-        // Load up to ten published releases so visitors can review older versions.
-        const historyResponse = await fetch(releasesApi, {
-          headers: { "Accept": "application/vnd.github+json" }
-        });
-        if (!historyResponse.ok) throw new Error("Release history could not be loaded.");
-        const releases = await historyResponse.json();
-        releaseHistory.replaceChildren();
-        const historyHeading = document.createElement("h3");
-        historyHeading.textContent = "Previous versions";
-        releaseHistory.appendChild(historyHeading);
-        const historyList = document.createElement("div");
-        historyList.className = "history-list";
-        const previousReleases = releases.filter(item => !item.draft && item.id !== release.id);
-        if (previousReleases.length === 0) {
-          const empty = document.createElement("p");
-          empty.className = "history-empty";
-          empty.textContent = "This is the first published version. Previous releases will appear here when they are available.";
-          historyList.appendChild(empty);
-        } else {
-          previousReleases.forEach(item => {
-            const historyCard = document.createElement("article");
-            historyCard.className = "history-item";
-            const historyTop = document.createElement("div");
-            historyTop.className = "update-top";
-            const historyVersion = document.createElement("span");
-            historyVersion.className = "version";
-            historyVersion.textContent = item.name || item.tag_name || "Previous release";
-            historyTop.appendChild(historyVersion);
-            if (item.published_at) {
-              const historyDate = document.createElement("span");
-              historyDate.className = "date";
-              historyDate.textContent = new Date(item.published_at).toLocaleDateString(undefined, {
-                year: "numeric", month: "long", day: "numeric"
-              });
-              historyTop.appendChild(historyDate);
-            }
-            const historyNotes = document.createElement("p");
-            historyNotes.textContent = (item.body || "").trim() || "No release notes were provided.";
-            historyCard.append(historyTop, historyNotes);
-            if (item.html_url) {
-              const historyLink = document.createElement("a");
-              historyLink.href = item.html_url;
-              historyLink.target = "_blank";
-              historyLink.rel = "noopener noreferrer";
-              historyLink.textContent = "View this release";
-              historyCard.appendChild(historyLink);
-            }
-            historyList.appendChild(historyCard);
+        // Release history is optional: it must never disable the latest APK download.
+        try {
+          // Load up to ten published releases so visitors can review older versions.
+          const historyResponse = await fetch(releasesApi, {
+            headers: { "Accept": "application/vnd.github+json" }
           });
+          if (!historyResponse.ok) throw new Error("Release history could not be loaded.");
+          const releases = await historyResponse.json();
+          releaseHistory.replaceChildren();
+          const historyHeading = document.createElement("h3");
+          historyHeading.textContent = "Previous versions";
+          releaseHistory.appendChild(historyHeading);
+          const historyList = document.createElement("div");
+          historyList.className = "history-list";
+          const previousReleases = releases.filter(item => !item.draft && item.id !== release.id);
+          if (previousReleases.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "history-empty";
+            empty.textContent = "This is the first published version. Previous releases will appear here when they are available.";
+            historyList.appendChild(empty);
+          } else {
+            previousReleases.forEach(item => {
+              const historyCard = document.createElement("article");
+              historyCard.className = "history-item";
+              const historyTop = document.createElement("div");
+              historyTop.className = "update-top";
+              const historyVersion = document.createElement("span");
+              historyVersion.className = "version";
+              historyVersion.textContent = item.name || item.tag_name || "Previous release";
+              historyTop.appendChild(historyVersion);
+              if (item.published_at) {
+                const historyDate = document.createElement("span");
+                historyDate.className = "date";
+                historyDate.textContent = new Date(item.published_at).toLocaleDateString(undefined, {
+                  year: "numeric", month: "long", day: "numeric"
+                });
+                historyTop.appendChild(historyDate);
+              }
+              const historyNotes = document.createElement("p");
+              historyNotes.textContent = (item.body || "").trim() || "No release notes were provided.";
+              historyCard.append(historyTop, historyNotes);
+              if (item.html_url) {
+                const historyLink = document.createElement("a");
+                historyLink.href = item.html_url;
+                historyLink.target = "_blank";
+                historyLink.rel = "noopener noreferrer";
+                historyLink.textContent = "View this release";
+                historyCard.appendChild(historyLink);
+              }
+              historyList.appendChild(historyCard);
+            });
+          }
+          releaseHistory.appendChild(historyList);
+          const allReleasesLink = document.createElement("a");
+          allReleasesLink.className = "release-link";
+          allReleasesLink.href = `https://github.com/${repo}/releases`;
+          allReleasesLink.target = "_blank";
+          allReleasesLink.rel = "noopener noreferrer";
+          allReleasesLink.textContent = "View all releases on GitHub";
+          releaseHistory.appendChild(allReleasesLink);
+        } catch (historyError) {
+          releaseHistory.replaceChildren();
+          const historyErrorMessage = document.createElement("p");
+          historyErrorMessage.className = "history-empty";
+          historyErrorMessage.textContent = "Release history is temporarily unavailable. The latest APK is still ready to download.";
+          releaseHistory.appendChild(historyErrorMessage);
+          console.error("A-Level Ace release history error:", historyError);
         }
-        releaseHistory.appendChild(historyList);
-        const allReleasesLink = document.createElement("a");
-        allReleasesLink.className = "release-link";
-        allReleasesLink.href = `https://github.com/${repo}/releases`;
-        allReleasesLink.target = "_blank";
-        allReleasesLink.rel = "noopener noreferrer";
-        allReleasesLink.textContent = "View all releases on GitHub";
-        releaseHistory.appendChild(allReleasesLink);
       } catch (error) {
         statusEl.textContent = "The latest APK could not be loaded. Please try again later.";
         downloadBtn.textContent = "Download unavailable";
