@@ -72,6 +72,12 @@
     .date { color: var(--muted); font-size: 13px; }
     .update-card p { margin: 0; color: var(--muted); line-height: 1.7; white-space: pre-line; }
     .update-card .release-link { display: inline-block; margin-top: 15px; color: var(--purple); font-weight: 800; text-decoration: none; }
+    .install-steps { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; max-width: 850px; margin: auto; text-align: left; }
+    .install-step { display: flex; align-items: flex-start; gap: 15px; padding: 22px; border: 1px solid #eeeaf7; border-radius: var(--radius); background: white; box-shadow: var(--shadow); }
+    .step-number { display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; border-radius: 12px; background: #f0e9ff; color: var(--purple); font-weight: 800; }
+    .install-step h3 { margin: 2px 0 8px; font-size: 16px; }
+    .install-step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .install-note { max-width: 850px; margin: 22px auto 0; padding: 17px 20px; border-radius: 14px; background: #fff4d6; color: #594315; text-align: left; font-size: 14px; line-height: 1.65; }
     .download-section { padding: 72px 6%; text-align: center; color: white; background: var(--ink); }
     .download-inner { max-width: 720px; margin: auto; }
     .download-section p { color: #c9c3d8; line-height: 1.7; }
@@ -88,6 +94,7 @@
       .hero { padding: 70px 6% 76px; }
       .hero p { font-size: 16px; }
       .features { grid-template-columns: 1fr; }
+      .install-steps { grid-template-columns: 1fr; }
       .section { padding-top: 58px; padding-bottom: 58px; }
     }
     @media (max-width: 480px) {
@@ -110,6 +117,7 @@
       <a href="#features">Features</a>
       <a href="#screenshots">App preview</a>
       <a href="#updates">What's new</a>
+      <a href="#install">How to install</a>
       <a href="#download">Download</a>
     </nav>
   </header>
@@ -176,6 +184,32 @@
       <div class="updates" id="releaseInfo" aria-live="polite">
         <article class="update-card"><p>Loading the latest update information…</p></article>
       </div>
+    </section>
+
+    <section class="section install-section" id="install">
+      <div class="section-heading">
+        <h2>How to install A-Level Ace</h2>
+        <p>Follow these simple steps to get the app on your Android phone.</p>
+      </div>
+      <div class="install-steps">
+        <article class="install-step">
+          <span class="step-number">1</span>
+          <div><h3>Download the latest APK</h3><p>Tap the Download APK button below and wait for the download to finish.</p></div>
+        </article>
+        <article class="install-step">
+          <span class="step-number">2</span>
+          <div><h3>Open the downloaded file</h3><p>Find the APK in your phone's Downloads folder or tap the download notification.</p></div>
+        </article>
+        <article class="install-step">
+          <span class="step-number">3</span>
+          <div><h3>Allow installation if asked</h3><p>Android may ask you to allow your browser or file manager to install apps. Enable this permission only for the app you used to open the APK, then continue.</p></div>
+        </article>
+        <article class="install-step">
+          <span class="step-number">4</span>
+          <div><h3>Install and open</h3><p>Tap Install, wait for it to finish, then open A-Level Ace.</p></div>
+        </article>
+      </div>
+      <p class="install-note"><strong>Updating:</strong> Download the newer APK and install it over your existing app. Keep the app installed while updating. If Android says the update is incompatible, contact the app developer before uninstalling, because uninstalling may remove app data.</p>
     </section>
 
     <section class="download-section" id="download">
