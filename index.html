@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171323">
+  <meta name="theme-color" content="#5426a8">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="A-Level Ace">
+  <link rel="apple-touch-icon" href="./icon-192.svg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2223%22%20fill%3D%22%235426a8%22%20stroke%3D%22%23a86bff%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M24%2078%2046%2029h11l22%2049H65L52%2048%2039%2078Z%22%20fill%3D%22%23ffd43b%22%2F%3E%3Cpath%20d%3D%22m17%2034%2031-18%2032%209-31%2018Z%22%20fill%3D%22%23171323%22%20stroke%3D%22%23ffd43b%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22m48%2016%2032%209-31%204Z%22%20fill%3D%22%23ffd43b%22%2F%3E%3Cpath%20d%3D%22M24%2079q26%2011%2053-5%22%20fill%3D%22none%22%20stroke%3D%22%23fff4b0%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22m79%2039%203%207%208%201-6%205%202%208-7-4-7%204%202-8-6-5%208-1Z%22%20fill%3D%22%23ffd43b%22%2F%3E%3C%2Fsvg%3E">
   <meta name="description" content="A-Level Ace helps students study smarter with useful learning resources and quick study tools.">
   <title>A-Level Ace | Learn Smarter</title>
@@ -55,6 +60,8 @@
     .hero .button { margin-top: 28px; }
     .button.secondary { margin-left: 9px; border: 1px solid rgba(255,255,255,.45); background: transparent; color: white; }
     .button.secondary:hover { background: rgba(255,255,255,.12); }
+    .install-website { margin: 12px 0 0 9px; border: 1px solid rgba(255,255,255,.55); background: rgba(255,255,255,.12); color: white; }
+    .install-website:hover { background: rgba(255,255,255,.22); }
     .section { max-width: 1180px; margin: auto; padding: 76px 6%; text-align: center; }
     .section-heading { max-width: 680px; margin: 0 auto 34px; }
     .section-heading h2, .download-section h2 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 38px); letter-spacing: -.8px; }
@@ -123,6 +130,7 @@
       nav a { font-size: 12px; }
       .screenshots { grid-template-columns: 1fr; }
       .button.secondary { margin: 10px 0 0; }
+      .install-website { margin: 10px 0 0; }
       h1 { letter-spacing: -1.2px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -152,6 +160,7 @@
         <p>A-Level Ace brings useful learning resources and quick study tools together to support your A-Level journey.</p>
         <a class="button" href="#download">Get the Android app <span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="#features">Explore features</a>
+        <button class="button install-website" id="installWebsiteBtn" type="button" hidden>Install website</button>
       </div>
     </section>
 
@@ -418,6 +427,36 @@
         releaseHistory.appendChild(historyError);
         console.error("A-Level Ace release loading error:", error);
       }
+    }
+
+    // Make the website installable on supported Android browsers.
+    let deferredInstallPrompt = null;
+    const installWebsiteBtn = document.getElementById("installWebsiteBtn");
+
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      installWebsiteBtn.hidden = false;
+    });
+
+    installWebsiteBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installWebsiteBtn.hidden = true;
+    });
+
+    window.addEventListener("appinstalled", () => {
+      installWebsiteBtn.hidden = true;
+      deferredInstallPrompt = null;
+    });
+
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" })
+          .catch(error => console.error("A-Level Ace offline support could not be enabled:", error));
+      });
     }
 
     document.getElementById("year").textContent = new Date().getFullYear();
