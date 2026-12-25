@@ -29,7 +29,11 @@
       justify-content: space-between; gap: 20px; padding: 16px max(6%, calc((100% - 1180px)/2));
       background: rgba(23,19,35,.97); color: white; box-shadow: 0 4px 18px rgba(0,0,0,.12);
     }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: white; text-decoration: none; white-space: nowrap; }
+    .brand-mark { width: 48px; height: 48px; flex: 0 0 48px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.22)); }
     .logo { font-size: 23px; font-weight: 800; letter-spacing: -.7px; text-decoration: none; white-space: nowrap; }
+    .logo span { color: var(--yellow); }
+    .brand-tagline { display: block; margin-top: 2px; color: #d8c8ff; font-size: 11px; font-weight: 600; letter-spacing: .5px; }
     .logo span { color: var(--yellow); }
     nav { display: flex; align-items: center; gap: 24px; }
     nav a { color: #f4f0ff; text-decoration: none; font-size: 14px; font-weight: 700; }
@@ -114,6 +118,7 @@
     }
     @media (max-width: 480px) {
       .logo { font-size: 21px; }
+      .brand-mark { width: 42px; height: 42px; flex-basis: 42px; }
       nav a { font-size: 12px; }
       .screenshots { grid-template-columns: 1fr; }
       .button.secondary { margin: 10px 0 0; }
@@ -127,7 +132,7 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="#home" aria-label="A-Level Ace home">A-Level <span>Ace</span></a>
+    <a class="brand" href="#home" aria-label="A-Level Ace home"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="aceBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#873cff"/><stop offset="1" stop-color="#35106f"/></linearGradient><linearGradient id="aceGold" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#fff17a"/><stop offset="1" stop-color="#ffbd00"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" rx="23" fill="url(#aceBg)" stroke="#a86bff" stroke-width="2.5"/><path d="M24 76 L46 29 L57 29 L79 76 L65 76 L52 47 L39 76 Z" fill="url(#aceGold)" stroke="#ffe36b" stroke-width="1.5" stroke-linejoin="round"/><path d="M17 34 L48 16 L80 25 L49 43 Z" fill="#171323" stroke="#ffd43b" stroke-width="2" stroke-linejoin="round"/><path d="M48 16 L80 25 L49 29 Z" fill="#ffd43b"/><path d="M24 77 Q50 88 77 72" fill="none" stroke="#fff4b0" stroke-width="4" stroke-linecap="round"/><path d="M79 39 L82 46 L90 47 L84 52 L86 60 L79 56 L72 60 L74 52 L68 47 L76 46 Z" fill="#ffd43b"/><path d="M24 34 L24 48" stroke="#ffd43b" stroke-width="2"/><circle cx="24" cy="51" r="3" fill="#ffd43b"/></svg><span><span class="logo">A-Level <span>Ace</span></span><span class="brand-tagline">LEARN • PRACTICE • EXCEL</span></span></a>
     <nav aria-label="Main navigation">
       <a href="#features">Features</a>
       <a href="#screenshots">App preview</a>
