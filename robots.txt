@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ogenleonard-arch.github.io/alevelace-website/sitemap.xml
